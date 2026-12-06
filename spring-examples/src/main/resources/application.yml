@@ -1,3 +1,7 @@
 frontegg:
   clientId: "<YOUR CLIENT ID>"
   apiKey: "<YOUR API KEY>"
+
+cors:
+  # Comma-separated list of browser origins allowed to call this server with credentials
+  allowed-origins: "http://localhost:3000"
