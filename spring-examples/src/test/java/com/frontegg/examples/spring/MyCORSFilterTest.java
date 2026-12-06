@@ -1,6 +1,6 @@
 package com.frontegg.examples.spring;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
@@ -8,7 +8,7 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-public class MyCORSFilterTest
+class MyCORSFilterTest
 {
 	private static final String ALLOWED_ORIGIN = "https://app.example.com";
 	private static final String UNLISTED_ORIGIN = "https://other.example.net";
@@ -16,7 +16,7 @@ public class MyCORSFilterTest
 	private final MyCORSFilter filter = new MyCORSFilter(new String[] {ALLOWED_ORIGIN, " http://localhost:3000 "});
 
 	@Test
-	public void allowedOriginReceivesCredentialedCorsHeaders() throws Exception
+	void allowedOriginReceivesCredentialedCorsHeaders() throws Exception
 	{
 		MockHttpServletResponse response = filterRequestFrom(filter, ALLOWED_ORIGIN);
 
@@ -26,7 +26,7 @@ public class MyCORSFilterTest
 	}
 
 	@Test
-	public void unlistedOriginReceivesNoCorsHeadersAndRequestContinues() throws Exception
+	void unlistedOriginReceivesNoCorsHeadersAndRequestContinues() throws Exception
 	{
 		MockHttpServletRequest request = requestFrom(UNLISTED_ORIGIN);
 		MockHttpServletResponse response = new MockHttpServletResponse();
@@ -41,7 +41,7 @@ public class MyCORSFilterTest
 	}
 
 	@Test
-	public void requestWithoutOriginReceivesNoCorsHeaders() throws Exception
+	void requestWithoutOriginReceivesNoCorsHeaders() throws Exception
 	{
 		MockHttpServletResponse response = filterRequestFrom(filter, null);
 
@@ -50,7 +50,7 @@ public class MyCORSFilterTest
 	}
 
 	@Test
-	public void configuredOriginMatchesRegardlessOfCaseAndTrailingSlash() throws Exception
+	void configuredOriginMatchesRegardlessOfCaseAndTrailingSlash() throws Exception
 	{
 		MyCORSFilter filterWithLooseConfig = new MyCORSFilter(new String[] {"HTTPS://App.Example.com/"});
 
@@ -60,7 +60,7 @@ public class MyCORSFilterTest
 	}
 
 	@Test
-	public void emptyConfigurationAllowsNoOrigin() throws Exception
+	void emptyConfigurationAllowsNoOrigin() throws Exception
 	{
 		MyCORSFilter filterWithoutOrigins = new MyCORSFilter(new String[] {""});
 
@@ -70,14 +70,14 @@ public class MyCORSFilterTest
 	}
 
 	@Test
-	public void wildcardOriginIsRejectedAtStartup()
+	void wildcardOriginIsRejectedAtStartup()
 	{
 		assertThatThrownBy(() -> new MyCORSFilter(new String[] {ALLOWED_ORIGIN, "*"}))
 				.isInstanceOf(IllegalArgumentException.class);
 	}
 
 	@Test
-	public void nullOriginIsRejectedAtStartup()
+	void nullOriginIsRejectedAtStartup()
 	{
 		assertThatThrownBy(() -> new MyCORSFilter(new String[] {"null"}))
 				.isInstanceOf(IllegalArgumentException.class);

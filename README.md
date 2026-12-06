@@ -1,5 +1,23 @@
 # java-sdk-examples
 
+## Requirements
+
+- Java 17 or later
+- Maven 3.6.3 or later
+
+The Spring example uses Spring Boot 3.5 and Frontegg Java SDK 0.0.28.
+
+## Run the Spring example
+
+1. Set `frontegg.clientId` and `frontegg.apiKey` in `spring-examples/src/main/resources/application.yml`, or use the `FRONTEGG_CLIENTID` and `FRONTEGG_APIKEY` environment variables.
+2. Start the application:
+
+```bash
+mvn -pl spring-examples spring-boot:run
+```
+
+The application authenticates with Frontegg when it starts, so it needs valid credentials.
+
 ## CORS
 
 The Spring example sends CORS headers, including `Access-Control-Allow-Credentials`, only to the browser origins listed in `cors.allowed-origins` (`spring-examples/src/main/resources/application.yml`). The default is `http://localhost:3000`.
